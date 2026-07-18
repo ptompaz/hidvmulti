@@ -1,0 +1,101 @@
+[Version]
+Signature="$CHICAGO$"
+Class=USB
+ClassGuid={36fc9e60-c465-11cf-8056-444553540000}
+Provider=%ManufacturerName%
+CatalogFile=qdeskhid.cat
+DriverVer = 10/20/2023,14.16.37.368
+PnpLockdown=1
+
+[DestinationDirs]
+DefaultDestDir = 12
+qdeskhid_Device_CoInstaller_CopyFiles = 11
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+qdeskhid.sys  =  1
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTamd64
+
+[Standard.NTamd64]
+%qdeskhid.DeviceDesc%=qdeskhid_Device, root\qdeskvhid
+
+[qdeskhid_Device.NT]
+CopyFiles=Drivers_Dir
+
+[qdeskhid_Device.NT.HW]
+AddReg=qdeskhid_Parameters.AddReg
+
+[Drivers_Dir]
+qdeskhid.sys
+
+[qdeskhid_Parameters.AddReg]
+HKR,,"UpperFilters",0x00010000,"mshidkmdf"
+
+;-------------- Service installation
+[qdeskhid_Device.NT.Services]
+AddService = qdeskhid,%SPSVCINST_ASSOCSERVICE%, qdeskhid_Service_Inst
+
+; -------------- qdeskhid driver install sections
+[qdeskhid_Service_Inst]
+DisplayName    = %qdeskhid.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\qdeskhid.sys
+
+;
+;--- qdeskhid_Device Coinstaller installation ------
+;
+
+[qdeskhid_Device.NT.CoInstallers]
+AddReg=qdeskhid_Device_CoInstaller_AddReg
+CopyFiles=qdeskhid_Device_CoInstaller_CopyFiles
+
+[qdeskhid_Device_CoInstaller_AddReg]
+;HKR,,CoInstallers32,0x00010000, "WdfCoInstaller01011.dll,WdfCoInstaller"
+
+
+[qdeskhid_Device_CoInstaller_CopyFiles]
+;WdfCoInstaller01011.dll,,,0x00000010    ;COPYFLG_NO_OVERWRITE (for win2k)
+;
+
+[qdeskhid_Device.NT.Wdf]
+KmdfService =  qdeskhid, qdeskhid_wdfsect
+[qdeskhid_wdfsect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+SPSVCINST_ASSOCSERVICE= 0x00000002
+ManufacturerName="Qdesk"
+DiskName = "Qdesk VHID Installation Disk"
+qdeskhid.DeviceDesc = "Qdesk VHID"
+qdeskhid.SVCDESC = "Qdesk VHID Service"
+
+;  *******Non Localizable Strings******* 
+
+SERVICE_BOOT_START     = 0x0 
+SERVICE_SYSTEM_START   = 0x1 
+SERVICE_AUTO_START     = 0x2 
+SERVICE_DEMAND_START   = 0x3 
+SERVICE_DISABLED       = 0x4 
+
+SERVICE_KERNEL_DRIVER  = 0x1 
+SERVICE_ERROR_IGNORE   = 0x0 
+SERVICE_ERROR_NORMAL   = 0x1 
+SERVICE_ERROR_SEVERE   = 0x2 
+SERVICE_ERROR_CRITICAL = 0x3 
+
+REG_EXPAND_SZ          = 0x00020000 
+REG_DWORD              = 0x00010001 
+REG_MULTI_SZ           = 0x00010000
+REG_BINARY             = 0x00000001
+REG_SZ                 = 0x00000000
+

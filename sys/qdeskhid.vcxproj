@@ -93,7 +93,10 @@
     <ResourceCompile Include="vmulti.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Inf Include="qdeskhid.inx" />
+    <Inf Include="qdeskhid.inf">
+      <SpecifyDriverVerDirectiveDate>false</SpecifyDriverVerDirectiveDate>
+      <SpecifyDriverVerDirectiveVersion>false</SpecifyDriverVerDirectiveVersion>
+    </Inf>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

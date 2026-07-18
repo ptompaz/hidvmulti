@@ -63,4 +63,24 @@ finally {
     /p:VCTargetsPath="$overlayV170/" `
     /v:m
 
+$buildExitCode = $LASTEXITCODE
+if ($buildExitCode -ne 0) {
+    exit $buildExitCode
+}
+
+$outDir = Join-Path $projectRoot "bin/$Platform/$Configuration"
+$packageDir = Join-Path $projectRoot "package/$Platform/$Configuration"
+$sourceInf = Join-Path $PSScriptRoot "qdeskhid.inf"
+$inf2Cat = "D:/Windows Kits/10/bin/10.0.26100.0/x86/inf2cat.exe"
+
+if (-not (Test-Path -LiteralPath $inf2Cat)) {
+    throw "Inf2Cat not found: $inf2Cat"
+}
+
+New-Item -ItemType Directory -Path $packageDir -Force | Out-Null
+Copy-Item -LiteralPath $sourceInf -Destination (Join-Path $outDir "qdeskhid.inf") -Force
+Copy-Item -LiteralPath $sourceInf -Destination (Join-Path $packageDir "qdeskhid.inf") -Force
+Copy-Item -LiteralPath (Join-Path $outDir "qdeskhid.sys") -Destination (Join-Path $packageDir "qdeskhid.sys") -Force
+
+& $inf2Cat /driver:"$packageDir" /os:10_X64,10_GE_X64 /uselocaltime
 exit $LASTEXITCODE

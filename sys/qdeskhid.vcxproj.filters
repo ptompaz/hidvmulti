@@ -22,7 +22,7 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <Inf Include="qdeskhid.inx">
+    <Inf Include="qdeskhid.inf">
       <Filter>Driver Package</Filter>
     </Inf>
   </ItemGroup>
