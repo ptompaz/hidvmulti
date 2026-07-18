@@ -6,9 +6,10 @@
 // to IOCTL_HID_GET_DEVICE_ATTRIBUTES.
 //
 
-#define VMULTI_PID              0xBACC
-#define VMULTI_VID              0x00FF
 #define VMULTI_VERSION          0x0001
+
+#define VMULTI_PID              0x608D
+#define VMULTI_VID              0x17EF
 
 //
 // These are the report ids
@@ -145,6 +146,8 @@ typedef struct _VMULTI_DIGI_REPORT
 #define MOUSE_BUTTON_1     0x01
 #define MOUSE_BUTTON_2     0x02
 #define MOUSE_BUTTON_3     0x04
+#define MOUSE_BUTTON_4     0x08
+#define MOUSE_BUTTON_5     0x10
 
 #define MOUSE_MIN_COORDINATE   0x0000
 #define MOUSE_MAX_COORDINATE   0x7FFF

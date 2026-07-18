@@ -22,14 +22,14 @@ if Not Exist bin md bin
 build -wgc
 
 :: extra copy coinstaller from redist
-copy %BASEDIR%\redist\wdf\x86\WdfCoInstaller01009.dll bin\
+if Exist %BASEDIR%\redist\wdf\x86\WdfCoInstaller01015.dll copy %BASEDIR%\redist\wdf\x86\WdfCoInstaller01015.dll bin\
 
 echo off
 :: create bat file for easier installation of driver
-echo %BASEDIR%\tools\devcon\i386\devcon.exe install vmulti.inf djpnewton\vmulti > bin\install_driver.bat
+echo %BASEDIR%\tools\devcon\i386\devcon.exe install qdeskhid.inf root\qdeskvhid > bin\install_driver.bat
 
 :: create bat file for easier testing
-echo %BASEDIR%\tools\devcon\i386\devcon.exe remove djpnewton\vmulti > bin\test.bat
+echo %BASEDIR%\tools\devcon\i386\devcon.exe remove *qdeskvhid* > bin\test.bat
 echo cd .. >> bin\test.bat
 echo cmd /c buildme.bat >> bin\test.bat
 echo cd bin >> bin\test.bat

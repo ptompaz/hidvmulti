@@ -4,8 +4,9 @@
 
 #define    VER_FILETYPE    VFT_DRV
 #define    VER_FILESUBTYPE    VFT2_DRV_SYSTEM
-#define VER_FILEDESCRIPTION_STR     "HID mini driver for Virtual Multitouch Device"
-#define VER_INTERNALNAME_STR        "vmulti.sys"
+#define VER_FILEDESCRIPTION_STR     "Qdesk Virtual HID Device"
+#define VER_INTERNALNAME_STR        "qdeskhid.sys"
+#define VER_ORIGINALFILENAME_STR    "qdeskhid.sys"
 
 #include "common.ver"
 

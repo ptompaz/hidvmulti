@@ -637,11 +637,11 @@ VMultiGetString(
     switch ((ULONG_PTR)params.Parameters.DeviceIoControl.Type3InputBuffer & 0xFFFF)
     {
         case HID_STRING_ID_IMANUFACTURER:
-            pwstrID = L"DJP Inc.\0";
+            pwstrID = L"Qdesk\0";
             break;
 
         case HID_STRING_ID_IPRODUCT:
-            pwstrID = L"Virtual Multitouch Device\0";
+            pwstrID = L"Virtual HID Device\0";
             break;
 
         case HID_STRING_ID_ISERIALNUMBER:

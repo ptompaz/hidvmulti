@@ -1,7 +1,8 @@
-TARGETNAME=vmulti
+TARGETNAME=qdeskhid
 TARGETTYPE=DRIVER
 
 KMDF_VERSION_MAJOR=1
+KMDF_VERSION_MINOR=15
 
 TARGETLIBS=$(DDK_LIB_PATH)\hidclass.lib \
            $(DDK_LIB_PATH)\ntstrsafe.lib
@@ -12,7 +13,7 @@ SOURCES= \
      vmulti.c  \
      vmulti.rc \
 
-INF_NAME=vmulti
+INF_NAME=qdeskhid
 NTTARGETFILE0=$(OBJ_PATH)\$(O)\$(INF_NAME).inf
 PASS0_BINPLACE=$(NTTARGETFILE0)
 
