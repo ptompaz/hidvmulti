@@ -4,7 +4,7 @@ Class=USB
 ClassGuid={36fc9e60-c465-11cf-8056-444553540000}
 Provider=%ManufacturerName%
 CatalogFile=qdeskhid.cat
-DriverVer=10/20/2023,14.16.37.368
+DriverVer=12/06/2026,2.1.0.0
 PnpLockdown=1
 
 [DestinationDirs]
